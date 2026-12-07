@@ -1,10 +1,16 @@
-# WorksMost
+# WorksMost — Personal Website Platform
 
-WorksMost is a secure, modular web-application portal. The initial foundation targets PHP 8.5, Laravel 13, and MySQL, with deployment to compatible shared hosting.
+WorksMost lets anyone create and manage one professional personal website without coding. Every member receives a subdomain such as `username.worksmost.com`. The Free plan starts with a personal profile; paid subscriptions unlock additional content and professional features.
 
-## Project status
+## Product direction
 
-**Foundation setup — not production-ready yet.** This repository is being initialized with architecture, security guidance, and a minimal Laravel application entry point. Authentication, roles, application catalogue, database migrations, automated tests, and production deployment must be completed and verified before launch.
+- One account owns one personal website.
+- Free: one profile page containing profile photo, name, headline, biography, contact details, and social links.
+- Paid tiers: expanded content capacity, portfolio/projects, galleries, extra pages, themes/customization, custom domain, analytics, and other premium capabilities.
+- Member dashboard for profile editing, preview, publishing, and subscription management.
+- Admin dashboard for member, website, plan, subscription, and moderation management.
+
+Feature limits must be enforced server-side through plan entitlements, not only hidden in the UI. Pricing and exact paid limits are intentionally not fixed yet.
 
 ## Technology
 
@@ -12,45 +18,41 @@ WorksMost is a secure, modular web-application portal. The initial foundation ta
 - Laravel 13 (`laravel/framework:^13.0`)
 - MySQL
 - Blade / server-rendered pages initially
-- Composer for PHP dependencies
+- Composer 2
 
 ## Architecture
 
-- One central portal and account system.
-- A catalogue of independently maintained WorksMost applications.
-- Central authorization with roles and policies; each application must enforce authorization server-side.
-- MySQL as the initial relational database.
-- Keep secrets and environment-specific settings outside Git.
+A modular Laravel monolith with shared member identity, website ownership, tenant-aware public website routing, plan entitlements, subscription lifecycle, and payment-provider integration. Each member's website is logically isolated by owner ID and a unique subdomain slug.
 
 See:
-- [Architecture](docs/ARCHITECTURE.md)
+- [Product specification](docs/PRODUCT-SPEC.md)
+- [Architecture and data model](docs/ARCHITECTURE.md)
 - [Security baseline](docs/SECURITY.md)
-- [Shared-hosting deployment](docs/SHARED-HOSTING.md)
+- [Shared-hosting and wildcard subdomain requirements](docs/SHARED-HOSTING.md)
 
 ## Local setup
 
-Requirements: PHP 8.5 with the Laravel-required extensions, Composer 2, and MySQL.
+Requirements: PHP 8.5 with Laravel-required extensions, Composer 2, and MySQL.
 
-1. Clone the repository and install dependencies: `composer install`.
+1. Clone the repository and run `composer install`.
 2. Copy `.env.example` to `.env`.
-3. Create a MySQL database and configure the `DB_*` values in `.env`.
-4. Generate the application key: `php artisan key:generate`.
-5. Run migrations after they have been added: `php artisan migrate`.
-6. Start the local server: `php artisan serve`.
+3. Create a MySQL database and configure `DB_*` in `.env`.
+4. Run `php artisan key:generate`.
+5. Run migrations when implemented: `php artisan migrate`.
+6. Start locally with `php artisan serve`.
 
 Do not commit `.env`, credentials, database dumps, or production uploads.
 
-## Shared hosting
+## Deployment status
 
-The web server document root must point to Laravel's `public/` directory. Keep the application source, `.env`, `vendor/`, and writable storage outside the publicly served directory. Confirm PHP 8.5, required extensions, Composer/SSH access (or a controlled build-and-upload workflow), HTTPS, and cron support with the hosting provider before deployment.
+**Not production-ready.** The repository currently contains an initial scaffold and product/architecture guidance. Authentication, tenant subdomain resolution, profile editor, migrations, subscription billing, full Laravel bootstrapping, automated security tests, and deployment verification remain to be implemented.
+
+Shared hosting must support wildcard DNS and wildcard HTTPS for `*.worksmost.com`, plus routing all member subdomains to the Laravel public entry point. Confirm these capabilities with the provider before committing to this URL design.
 
 ## Development workflow
 
-- Work on feature branches; do not develop directly on `main`.
-- Use pull requests for review.
-- Run tests and dependency/security checks before merging.
-- Never deploy an unreviewed branch directly to production.
+Use feature branches and pull requests. Run tests and dependency/security checks before merging. Never deploy an unreviewed branch directly to production.
 
 ## License
 
-No open-source license has been selected yet. All rights reserved unless a license is added.
+Proprietary. All rights reserved.
