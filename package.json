@@ -1,0 +1,8 @@
+{
+  "name": "worksmost",
+  "version": "0.1.0",
+  "private": true,
+  "description": "WorksMost personal website platform",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node src/server.js", "test": "node --test" }
+}
