@@ -1,57 +1,28 @@
 # WorksMost
 
-WorksMost is a secure, modular web-application portal. The initial foundation targets PHP 8.5, Laravel 13, and MySQL, with deployment to compatible shared hosting.
+WorksMost is planned as a platform where each person can create a personal website. This repository currently contains only an early Node.js foundation and a coming-soon page; it is not ready for public signup or production use.
 
-## Project status
+## Planned first release
 
-**Foundation setup — not production-ready yet.** This repository is being initialized with architecture, security guidance, and a minimal Laravel application entry point. Authentication, roles, application catalogue, database migrations, automated tests, and production deployment must be completed and verified before launch.
+- Personal websites with selectable profile, photos, links, posts, portfolio projects, and YouTube video links.
+- Email confirmation by one-time code, sent from info@worksmost.com after SMTP is configured.
+- A free allowance of 10 content items per account. Payment for additional items will be decided later.
 
-## Technology
+Authentication, verification, content editing, uploads, database storage, rate limits and payments are **not implemented**.
 
-- PHP 8.5
-- Laravel 13 (`laravel/framework:^13.0`)
-- MySQL
-- Blade / server-rendered pages initially
-- Composer for PHP dependencies
-- node.js
+## Run locally
 
-## Architecture
+Use Node.js 20 or later (check the version supported by your hosting plan).
 
-- One central portal and account system.
-- A catalogue of independently maintained WorksMost applications.
-- Central authorization with roles and policies; each application must enforce authorization server-side.
-- MySQL as the initial relational database.
-- Keep secrets and environment-specific settings outside Git.
+```sh
+npm test
+npm start
+```
 
-See:
-- [Architecture](docs/ARCHITECTURE.md)
-- [Security baseline](docs/SECURITY.md)
-- [Shared-hosting deployment](docs/SHARED-HOSTING.md)
+Open http://localhost:3000. The server uses the `PORT` environment variable when supplied by the hosting environment. `GET /health` returns a basic health response. There are no external dependencies yet.
 
-## Local setup
+## Hosting and deployment
 
-Requirements: PHP 8.5 with the Laravel-required extensions, Composer 2, and MySQL.
+The intended hosting working directory is `/home/worksqcd/worksmost`. Before deploying, confirm its current Git remote, Node.js version, application startup settings and persistent storage locations. Keep credentials and future database and uploads outside the repository and the public web root.
 
-1. Clone the repository and install dependencies: `composer install`.
-2. Copy `.env.example` to `.env`.
-3. Create a MySQL database and configure the `DB_*` values in `.env`.
-4. Generate the application key: `php artisan key:generate`.
-5. Run migrations after they have been added: `php artisan migrate`.
-6. Start the local server: `php artisan serve`.
-
-Do not commit `.env`, credentials, database dumps, or production uploads.
-
-## Shared hosting
-
-The web server document root must point to Laravel's `public/` directory. Keep the application source, `.env`, `vendor/`, and writable storage outside the publicly served directory. Confirm PHP 8.5, required extensions, Composer/SSH access (or a controlled build-and-upload workflow), HTTPS, and cron support with the hosting provider before deployment.
-
-## Development workflow
-
-- Work on feature branches; do not develop directly on `main`.
-- Use pull requests for review.
-- Run tests and dependency/security checks before merging.
-- Never deploy an unreviewed branch directly to production.
-
-## License
-
-No open-source license has been selected yet. All rights reserved unless a license is added.
+GitHub Actions runs tests on pushes and pull requests. Automatic production deployment has not been configured: it requires verified SSH access, a host key, hosting-specific restart instructions, and appropriately scoped GitHub secrets. Do not deploy unreviewed code.
