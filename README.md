@@ -13,6 +13,7 @@ WorksMost is a secure, modular web-application portal. The initial foundation ta
 - MySQL
 - Blade / server-rendered pages initially
 - Composer for PHP dependencies
+- node.js
 
 ## Architecture
 
